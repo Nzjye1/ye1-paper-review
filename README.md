@@ -4,7 +4,46 @@
 
 对照研究方案、统计汇总、图表和参考文献检查医学论文。重要问题逐条写明 **位置、依据、影响和修改建议**。可处理的 DOCX 默认另存带 Word 原生批注的副本，另附简明问题清单。
 
-[**安装**](#install) · [批注与清单](#comments) · [检查脚本](#scripts) · [相关 Skill](#related)
+[**看示例**](#example) · [复制提问](#try) · [**安装**](#install) · [批注与清单](#comments) · [检查脚本](#scripts) · [相关 Skill](#related)
+
+<a name="example"></a>
+
+## 一段结果里，有哪三处问题？
+
+下面的 Word 练习稿故意保留了三处错误。可以先打开原稿自己找一遍，再查看批注落在什么位置。
+
+[下载模拟原稿](https://raw.githubusercontent.com/Nzjye1/ye1-paper-review/main/ye1-examples/draft.docx) · [下载带 3 条原生批注的 Word](https://raw.githubusercontent.com/Nzjye1/ye1-paper-review/main/ye1-examples/comments.docx) · [核对汇总结果](https://github.com/Nzjye1/ye1-clinical-analysis-python#example)
+
+| 位置 | 稿件写法 | 核对结果与建议 |
+|---|---|---|
+| 结果首段 | 614 条独立观察 | 614 是拨号次数。限定 7 天并按编号归并后，分析人数为 400 |
+| 结果第二段 | 132/196（72.3%） | 按原分数直接保留一位小数，应为 67.3% |
+| 结论 | 完成概率翻倍 | 模型给出 OR 2.00。改报调整后的关联，保留置信区间 |
+
+批注稿保留了原句。想看这些意见怎样落到正文和回复信，可以继续看[同一练习稿的返修示例](https://github.com/Nzjye1/ye1-paper-revision#example)。
+
+<a name="try"></a>
+
+### 安装后可以这样问
+
+```text
+请使用 Ye1 医学论文检查，对照方案、统计汇总和稿件，逐条列出影响结论的问题。在 Word 副本中加批注，暂时不改正文。
+```
+
+<details>
+<summary>再看两种问法</summary>
+
+```text
+只检查摘要、结果、表图中的人数、比例和效应方向。每处冲突都写清楚需要回查哪份材料。
+```
+
+```text
+请从审稿人的角度看这篇文章，区分能直接修正的错误与需要补分析或作者确认的问题。
+```
+
+</details>
+
+[查看安装指令](#install)
 
 ## 从摘要核对到分析汇总
 
@@ -53,16 +92,25 @@
 
 ## 安装
 
-### 方式一 · 执行命令
+任选一个来源，复制对应指令发给支持安装 Skill 的 AI 助手。
+
+**[SkillHub](https://skillhub.cn/skills/user_016da6f4/ye1-paper-review)**
+
+```text
+请根据 https://skillhub.cn/install/skillhub.md，安装 @user_016da6f4/ye1-paper-review。
+```
+
+**GitHub**
+
+```text
+请从 https://github.com/Nzjye1/ye1-paper-review 安装「Ye1 医学论文检查」到当前 Agent。
+已有同名 Skill 时请先核对版本，避免覆盖本地修改。安装后请确认版本，并告诉我如何调用。
+```
+
+**命令行安装**
 
 ```bash
 npx skills add Nzjye1/ye1-paper-review
-```
-
-### 方式二 · 直接交给 Agent
-
-```text
-请安装这个 Skill https://github.com/Nzjye1/ye1-paper-review
 ```
 
 命令行需要 [Node.js 22.20.0 或更高版本](https://github.com/vercel-labs/skills#readme)。交给 Agent 时，需要它能访问 GitHub 并导入 Skill。[指定 Agent](https://github.com/Nzjye1/ye1-clinical-article-assistant#agents) · [检查与更新](https://github.com/Nzjye1/ye1-clinical-article-assistant#manage)
